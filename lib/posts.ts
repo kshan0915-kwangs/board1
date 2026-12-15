@@ -5,6 +5,10 @@ import type { Post } from "./types";
 
 const LIST_LIMIT = 50;
 
+// 요청마다 이 시간 안에 대답이 없으면 멈추고 실패로 본다 (버튼이 계속 잠기지 않게).
+export const REQUEST_TIMEOUT_MS = 10_000;
+const timeout = () => AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+
 // 목록 보기 (GET): 최신순, 최대 50개
 export async function fetchPosts(): Promise<Post[]> {
   if (!supabase) throw new Error("Supabase 환경 변수가 없습니다");
@@ -12,7 +16,8 @@ export async function fetchPosts(): Promise<Post[]> {
     .from("posts")
     .select("id, name, message, created_at")
     .order("created_at", { ascending: false })
-    .limit(LIST_LIMIT);
+    .limit(LIST_LIMIT)
+    .abortSignal(timeout());
   if (error) throw error;
   return data ?? [];
 }
@@ -22,6 +27,7 @@ export async function createPost(name: string, message: string): Promise<void> {
   if (!supabase) throw new Error("Supabase 환경 변수가 없습니다");
   const { error } = await supabase
     .from("posts")
-    .insert({ name: name.trim(), message: message.trim() });
+    .insert({ name: name.trim(), message: message.trim() })
+    .abortSignal(timeout());
   if (error) throw error;
 }
