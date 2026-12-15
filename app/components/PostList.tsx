@@ -1,5 +1,7 @@
 import { firstChar, formatTime } from "@/lib/format";
+import type { SortKey } from "@/lib/sort";
 import type { Post } from "@/lib/types";
+import SortToggle from "./SortToggle";
 import styles from "./PostList.module.css";
 
 type Props = {
@@ -7,14 +9,19 @@ type Props = {
   loading: boolean;
   // 불러오기에 실패했으면 "글이 없다" 고 말하지 않는다 (실패 알림은 Toast 가 띄움)
   failed: boolean;
+  sortKey: SortKey;
+  onSortChange: (key: SortKey) => void;
 };
 
-export default function PostList({ posts, loading, failed }: Props) {
+export default function PostList({ posts, loading, failed, sortKey, onSortChange }: Props) {
   return (
     <section aria-labelledby="list-title" aria-busy={loading}>
-      <h2 id="list-title" className={styles.heading}>
-        최근 한마디
-      </h2>
+      <div className={styles.headerRow}>
+        <h2 id="list-title" className={styles.heading}>
+          최근 한마디
+        </h2>
+        {!loading && posts.length > 0 && <SortToggle value={sortKey} onChange={onSortChange} />}
+      </div>
 
       {loading ? (
         <p className={styles.loading}>한마디를 퍼 오는 중… 🥄</p>

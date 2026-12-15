@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createPost, fetchPosts } from "@/lib/posts";
+import { sortPosts, type SortKey } from "@/lib/sort";
 import type { Post } from "@/lib/types";
 import ComposeForm from "./ComposeForm";
 import PostList from "./PostList";
@@ -15,6 +16,8 @@ export default function Board() {
   const [loading, setLoading] = useState(true); // 처음 한 번만 "불러오는 중"
   const [notice, setNotice] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [sortKey, setSortKey] = useState<SortKey>("latest"); // 새로고침하면 최신순
+  const shownPosts = useMemo(() => sortPosts(posts, sortKey), [posts, sortKey]);
   // 이 숫자를 올리면 목록을 다시 불러온다.
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -57,7 +60,13 @@ export default function Board() {
   return (
     <>
       <ComposeForm onSubmit={handleSubmit} />
-      <PostList posts={posts} loading={loading} failed={loadFailed} />
+      <PostList
+        posts={shownPosts}
+        loading={loading}
+        failed={loadFailed}
+        sortKey={sortKey}
+        onSortChange={setSortKey}
+      />
       <Toast message={notice} />
     </>
   );

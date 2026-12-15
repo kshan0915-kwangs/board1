@@ -1,0 +1,36 @@
+.group {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.option {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-4);
+  cursor: pointer;
+  transition: transform var(--motion-fast);
+}
+
+.option:hover {
+  transform: var(--button-hover);
+}
+
+.option[aria-pressed="true"] {
+  color: var(--color-surface);
+  background: var(--color-text);
+  cursor: default;
+}
+
+.option[aria-pressed="true"]:hover {
+  transform: none;
+}
+
+.option:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
