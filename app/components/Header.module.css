@@ -1,0 +1,38 @@
+.header {
+  background: var(--color-strawberry);
+  color: var(--color-surface);
+  text-align: center;
+  padding: var(--space-7) var(--space-5) var(--space-6);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-hero);
+  line-height: var(--leading-hero);
+  text-shadow: var(--shadow-hero-text);
+}
+
+.welcome {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-title);
+  font-weight: 600;
+}
+
+.drip {
+  display: block;
+  width: 100%;
+  height: var(--space-7);
+  margin-top: -1px;
+}
+
+.dripFill {
+  fill: var(--color-strawberry);
+}
+
+.dripEdge {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: var(--border-width);
+}
