@@ -75,3 +75,5 @@ Claude 는 열쇠 값을 묻거나 적지 않는다. 사용자가 "준비 끝" �
 | 멈춤 | ⏳ 사용자 | `supabase/schema.sql` 실행, `.env.example` → `.env.local` 복사 후 값 채우기 |
 | 2-1 ~ 2-3 | ✅ (가짜 서버) | 요청 주소가 계약표와 같음: `select=id,name,message,created_at&order=created_at.desc&limit=50` |
 | 2-4 | ✅ (가짜 서버) | 글을 남기고 새로고침해도 맨 위에 그대로 남음. **진짜 Supabase 로 한 번 더 확인 필요** |
+| 3-1 ~ 3-4 | ✅ (가짜 서버) | 빈 목록, 빈칸·공백 안내, 세 번 클릭+엔터 → 1개 저장, 인터넷 끊기·요청 막기 → 알림 |
+| 4-1 | ✅ | 지금 파일·모든 커밋에서 열쇠 모양 값 없음, `.env.local` 커밋 기록 없음, 환경 변수는 `lib/supabase.ts` 한 곳에서 이름으로만 읽음 |
