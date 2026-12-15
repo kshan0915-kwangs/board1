@@ -1,0 +1,22 @@
+/* 화면 아래 가운데에 떠 있는 실패 알림 (초콜릿 알약) */
+.slot {
+  position: fixed;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-5);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  margin: 0;
+  max-width: var(--content-width);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-text);
+  color: var(--color-surface);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-button);
+  font-weight: 700;
+  text-align: center;
+}

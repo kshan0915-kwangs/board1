@@ -5,9 +5,11 @@ import styles from "./PostList.module.css";
 type Props = {
   posts: Post[];
   loading: boolean;
+  // 불러오기에 실패했으면 "글이 없다" 고 말하지 않는다 (실패 알림은 Toast 가 띄움)
+  failed: boolean;
 };
 
-export default function PostList({ posts, loading }: Props) {
+export default function PostList({ posts, loading, failed }: Props) {
   return (
     <section aria-labelledby="list-title" aria-busy={loading}>
       <h2 id="list-title" className={styles.heading}>
@@ -16,7 +18,7 @@ export default function PostList({ posts, loading }: Props) {
 
       {loading ? (
         <p className={styles.loading}>한마디를 퍼 오는 중… 🥄</p>
-      ) : posts.length === 0 ? (
+      ) : posts.length === 0 && failed ? null : posts.length === 0 ? (
         <div className={styles.empty}>
           <span className={styles.emptyIcon} aria-hidden="true">
             🍦
