@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchPosts } from "@/lib/posts";
+import { createPost, fetchPosts } from "@/lib/posts";
 import type { Post } from "@/lib/types";
 import ComposeForm from "./ComposeForm";
 import PostList from "./PostList";
@@ -27,9 +27,20 @@ export default function Board() {
     };
   }, [reloadKey]);
 
+  async function handleSubmit(name: string, message: string): Promise<boolean> {
+    try {
+      await createPost(name, message);
+      setReloadKey((k) => k + 1); // 새 글이 맨 위에 보이도록 다시 불러오기
+      return true;
+    } catch (err) {
+      console.error("저장 실패", err);
+      return false;
+    }
+  }
+
   return (
     <>
-      <ComposeForm />
+      <ComposeForm onSubmit={handleSubmit} />
       <PostList posts={posts} />
     </>
   );

@@ -1,20 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { MESSAGE_MAX, NAME_MAX } from "@/lib/limits";
 import styles from "./ComposeForm.module.css";
 
-// 쓰기 칸. 묶음 1에서는 모양만 있고 저장하지 않는다 (저장은 묶음 2).
-export default function ComposeForm() {
+type Props = {
+  // 저장에 성공하면 true. 성공했을 때만 입력칸을 비운다.
+  onSubmit: (name: string, message: string) => Promise<boolean>;
+};
+
+export default function ComposeForm({ onSubmit }: Props) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const ok = await onSubmit(name, message);
+    if (ok) {
+      setName("");
+      setMessage("");
+    }
+  }
+
   return (
-    <form
-      className={styles.compose}
-      aria-label="한마디 남기기"
-      onSubmit={(e) => e.preventDefault()}
-    >
+    <form className={styles.compose} aria-label="한마디 남기기" onSubmit={handleSubmit}>
       <h2 className={styles.heading}>한마디 남기기</h2>
 
       <label className={styles.label} htmlFor="name">

@@ -16,3 +16,12 @@ export async function fetchPosts(): Promise<Post[]> {
   if (error) throw error;
   return data ?? [];
 }
+
+// 한마디 남기기 (POST): 앞뒤 공백을 뺀 이름과 한마디를 보낸다
+export async function createPost(name: string, message: string): Promise<void> {
+  if (!supabase) throw new Error("Supabase 환경 변수가 없습니다");
+  const { error } = await supabase
+    .from("posts")
+    .insert({ name: name.trim(), message: message.trim() });
+  if (error) throw error;
+}
