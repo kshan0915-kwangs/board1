@@ -1,68 +1,72 @@
+.section {
+  scroll-margin-top: var(--space-5);
+}
+
 .headerRow {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .heading {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
   font-size: var(--text-heading);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-hero);
+  color: var(--color-heading);
 }
 
 .posts {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* 유리 카드 */
 .card {
   position: relative;
   background: var(--color-surface);
+  -webkit-backdrop-filter: var(--glass);
+  backdrop-filter: var(--glass);
   border: var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--shadow-soft);
   padding: var(--space-5);
-  padding-left: calc(var(--space-5) + var(--scoop-size) + var(--space-3));
-  transition: transform var(--motion-base);
+  padding-left: calc(var(--space-5) + var(--scoop-size) + var(--space-4));
+  transition: transform var(--motion-base) var(--ease);
 }
 
-/* 딸기 → 민트 → 소다 차례로 */
+/* 새싹 → 돌 → 형광 초록 차례로 */
 .card:nth-child(3n + 1) {
-  --scoop: var(--color-strawberry);
-  transform: var(--card-tilt-1);
+  --scoop: var(--color-mint);
 }
 .card:nth-child(3n + 2) {
-  --scoop: var(--color-mint);
-  transform: var(--card-tilt-2);
+  --scoop: var(--color-stone);
 }
 .card:nth-child(3n + 3) {
-  --scoop: var(--color-soda);
-  transform: var(--card-tilt-3);
+  --scoop: var(--color-accent);
 }
 
 .card:hover {
-  transform: var(--card-hover);
+  transform: var(--lift);
 }
 
 .scoop {
   position: absolute;
-  left: var(--space-4);
+  left: var(--space-5);
   top: var(--space-5);
   display: grid;
   place-items: center;
   width: var(--scoop-size);
   height: var(--scoop-size);
-  border-radius: 50%;
-  border: var(--border);
+  border-radius: var(--radius-pill);
   background: var(--scoop);
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: var(--text-title);
   color: var(--color-text);
 }
@@ -77,13 +81,14 @@
 
 .name {
   font-size: var(--text-title);
-  font-weight: 800;
+  font-weight: var(--weight-medium);
 }
 
 .time {
-  font-size: var(--text-small);
-  font-weight: 600;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .message {
@@ -96,21 +101,19 @@
 .loading {
   margin: 0;
   color: var(--color-text-muted);
-  font-weight: 600;
 }
 
 .empty {
-  padding: var(--space-6) var(--space-5);
-  border: var(--border-width) dashed var(--color-text-muted);
+  padding: var(--space-7) var(--space-5);
+  border: 1px dashed var(--color-text-muted);
   border-radius: var(--radius-card);
   color: var(--color-text-muted);
-  font-weight: 700;
   text-align: center;
 }
 
 .emptyIcon {
   display: block;
-  font-size: var(--text-hero);
-  line-height: var(--leading-hero);
+  font-size: var(--text-heading);
+  color: var(--color-heading);
   margin-bottom: var(--space-2);
 }

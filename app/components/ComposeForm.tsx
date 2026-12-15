@@ -42,8 +42,16 @@ export default function ComposeForm({ onSubmit }: Props) {
   }
 
   return (
-    <form className={styles.compose} aria-label="한마디 남기기" onSubmit={handleSubmit} noValidate>
-      <h2 className={styles.heading}>한마디 남기기</h2>
+    <form
+      id="compose"
+      className={styles.compose}
+      aria-label="한마디 남기기"
+      onSubmit={handleSubmit}
+      noValidate
+    >
+      <h2 className={styles.heading}>
+        <span className="serif">한마디</span> 남기기
+      </h2>
 
       <label className={styles.label} htmlFor="name">
         이름
@@ -95,7 +103,7 @@ export default function ComposeForm({ onSubmit }: Props) {
           {message.length} / {MESSAGE_MAX}
         </span>
         <button type="submit" className={styles.button} disabled={sending} aria-busy={sending}>
-          {sending ? "남기는 중…" : "남기기!"}
+          {sending ? "남기는 중…" : "남기기 →"}
         </button>
       </div>
     </form>

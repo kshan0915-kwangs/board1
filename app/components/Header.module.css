@@ -1,39 +1,93 @@
+/* 본문(main)과 같은 폭·안쪽 여백 → 로고·제목·카드의 왼쪽 끝이 한 줄 */
 .header {
-  background: var(--color-strawberry);
-  color: var(--color-surface);
-  text-align: center;
-  padding: var(--space-7) var(--space-5) var(--space-6);
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) 0;
+}
+
+/* 윗줄: 왼쪽 글자 로고, 오른쪽 돌가루 상자 */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-hero);
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.navBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-surface-solid);
+  border-radius: var(--radius-control);
+}
+
+.navLink,
+.cta {
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+  border-radius: var(--radius-button);
+  padding: var(--space-2) var(--space-4);
+  transition:
+    background var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
+}
+
+.navLink:hover {
+  background: var(--color-bg);
+}
+
+.cta {
+  background: var(--color-accent);
+}
+
+.cta:hover {
+  transform: var(--lift);
+}
+
+.navLink:focus-visible,
+.cta:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* 머리말 */
+.hero {
+  padding: var(--space-8) 0 var(--space-7);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
   font-size: var(--text-hero);
+  font-weight: var(--weight-light);
   line-height: var(--leading-hero);
-  text-shadow: var(--shadow-hero-text);
+  letter-spacing: var(--tracking-hero);
+  color: var(--color-heading);
+  word-break: keep-all;
 }
 
-.welcome {
-  margin: var(--space-3) 0 0;
-  color: var(--color-text); /* 딸기 위 흰 글씨는 대비 2.7:1 이라 초콜릿으로 */
-  font-size: var(--text-title);
-  font-weight: 600;
-}
-
-.drip {
-  display: block;
-  width: 100%;
-  height: var(--space-7);
-  margin-top: -1px;
-}
-
-.dripFill {
-  fill: var(--color-strawberry);
-}
-
-.dripEdge {
-  fill: none;
-  stroke: var(--color-line);
-  stroke-width: var(--border-width);
+.lead {
+  margin: var(--space-5) 0 0;
+  max-width: 28em;
+  color: var(--color-text-muted);
 }

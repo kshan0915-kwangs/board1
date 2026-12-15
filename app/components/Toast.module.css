@@ -1,4 +1,4 @@
-/* 화면 아래 가운데에 떠 있는 실패 알림 (초콜릿 알약) */
+/* 화면 아래 가운데에 떠 있는 실패 알림 (숲 먹색 상자 + 형광 초록 점) */
 .slot {
   position: fixed;
   left: var(--space-4);
@@ -10,13 +10,24 @@
 }
 
 .toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   margin: 0;
   max-width: var(--content-width);
   padding: var(--space-3) var(--space-5);
   background: var(--color-text);
-  color: var(--color-surface);
+  color: var(--color-on-dark);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-soft);
+  font-size: var(--text-small);
+}
+
+.toast::before {
+  content: "";
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-button);
-  font-weight: 700;
-  text-align: center;
+  background: var(--color-accent);
 }

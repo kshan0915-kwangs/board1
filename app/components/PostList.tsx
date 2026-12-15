@@ -15,22 +15,22 @@ type Props = {
 
 export default function PostList({ posts, loading, failed, sortKey, onSortChange }: Props) {
   return (
-    <section aria-labelledby="list-title" aria-busy={loading}>
+    <section id="posts" className={styles.section} aria-labelledby="list-title" aria-busy={loading}>
       <div className={styles.headerRow}>
         <h2 id="list-title" className={styles.heading}>
-          최근 한마디
+          최근 <span className="serif">한마디</span>
         </h2>
         {!loading && posts.length > 0 && <SortToggle value={sortKey} onChange={onSortChange} />}
       </div>
 
       {loading ? (
-        <p className={styles.loading}>한마디를 퍼 오는 중… 🥄</p>
+        <p className={styles.loading}>한마디를 불러오는 중…</p>
       ) : posts.length === 0 && failed ? null : posts.length === 0 ? (
         <div className={styles.empty}>
           <span className={styles.emptyIcon} aria-hidden="true">
-            🍦
+            ◌
           </span>
-          아직 한마디가 없어요. 첫 마디를 남겨 주세요!
+          <span className="serif">아직 한마디가 없어요.</span> 첫 마디를 남겨 주세요!
         </div>
       ) : (
         <ul className={styles.posts}>

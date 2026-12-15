@@ -1,51 +1,78 @@
+/* 유리 카드 */
 .compose {
-  background: var(--color-lemon);
+  scroll-margin-top: var(--space-5);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: var(--glass);
+  backdrop-filter: var(--glass);
   border: var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-pop);
-  padding: var(--space-5);
-  margin-bottom: var(--space-7);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-6);
+  margin-bottom: var(--space-8);
 }
 
 .heading {
-  margin: 0 0 var(--space-4);
-  font-family: var(--font-display);
-  font-weight: 400;
+  margin: 0 0 var(--space-5);
   font-size: var(--text-heading);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-hero);
+  color: var(--color-heading);
 }
 
 .label {
   display: block;
-  margin-bottom: var(--space-1);
-  font-size: var(--text-small);
-  font-weight: 700;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .field {
   display: block;
   width: 100%;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
   padding: var(--space-3) var(--space-4);
   font: inherit;
   color: var(--color-text);
-  background: var(--color-surface);
+  background: var(--color-field);
   border: var(--border);
-  border-radius: var(--radius-input);
+  border-radius: var(--radius-control);
   outline: none;
-  transition: box-shadow var(--motion-base);
+  transition:
+    box-shadow var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease);
 }
 
 .field::placeholder {
   color: var(--color-text-muted);
+  opacity: 0.8;
 }
 
 .field:focus-visible {
+  border-color: var(--color-heading);
   box-shadow: var(--focus-ring);
 }
 
+.field[aria-invalid="true"] {
+  border-color: var(--color-error-ink);
+}
+
 .textarea {
-  min-height: calc(var(--space-7) * 2);
+  min-height: calc(var(--space-8) + var(--space-6));
   resize: vertical;
+}
+
+/* 입력 안내: 입력칸 바로 아래 불씨색 작은 상자 */
+.hint {
+  display: inline-block;
+  margin: calc(-1 * var(--space-4)) 0 var(--space-5);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-error-bg);
+  color: var(--color-error-ink);
+  border-radius: var(--radius-button);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
 }
 
 .row {
@@ -56,59 +83,39 @@
 }
 
 .count {
-  font-size: var(--text-small);
-  font-weight: 700;
-  color: var(--color-text); /* 레몬 위 밀크 초콜릿은 대비 3.6:1 이라 초콜릿으로 */
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
+/* 주 버튼: 형광 초록 */
 .button {
-  font-family: var(--font-display);
-  font-size: var(--text-title);
-  color: var(--color-surface);
-  background: var(--color-text);
-  border: var(--border);
-  border-radius: var(--radius-pill);
-  padding: var(--space-3) var(--space-6);
-  box-shadow: var(--shadow-button);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: var(--color-accent);
+  border: 0;
+  border-radius: var(--radius-button);
+  padding: var(--space-3) var(--space-5);
   cursor: pointer;
-  transition:
-    transform var(--motion-fast),
-    box-shadow var(--motion-fast);
+  transition: transform var(--motion-fast) var(--ease);
 }
 
 .button:hover {
-  transform: var(--button-hover);
-}
-
-.button:active {
-  transform: var(--button-press);
-  box-shadow: var(--shadow-button-press);
+  transform: var(--lift);
 }
 
 .button:focus-visible {
   outline: none;
-  box-shadow: var(--shadow-button), var(--focus-ring);
+  box-shadow: var(--focus-ring);
 }
 
-/* 입력 안내: 입력칸 바로 아래, 딸기색 알약에 초콜릿 글씨 (대비 5:1 이상) */
-.hint {
-  display: inline-block;
-  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-strawberry);
-  color: var(--color-text);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-small);
-  font-weight: 700;
-}
-
-.field[aria-invalid="true"] {
-  border-color: var(--color-strawberry);
-}
-
-/* 보내는 중: 눌린 모양으로 멈춰 있기 */
+/* 보내는 중: 연한 새싹색으로 가라앉기 */
 .button:disabled {
   cursor: progress;
-  transform: var(--button-press);
-  box-shadow: var(--shadow-button-press);
+  transform: none;
+  background: var(--color-mint);
 }

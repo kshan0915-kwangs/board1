@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Black_Han_Sans } from "next/font/google";
+import { Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 
-const blackHanSans = Black_Han_Sans({
-  weight: "400",
+// 세리프 강조 글꼴 (굵기 조절 가능한 버전)
+const notoSerif = Noto_Serif_KR({
   subsets: ["latin"],
-  variable: "--font-black-han",
+  variable: "--font-noto-serif",
 });
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={blackHanSans.variable}>
+    <html lang="ko" className={notoSerif.variable}>
       <head>
         {/* 본문 글꼴 Pretendard (Google Fonts 에 없어서 CDN 으로 불러옴) */}
         <link

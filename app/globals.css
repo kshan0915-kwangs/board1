@@ -13,24 +13,68 @@ body {
 
 body {
   min-height: 100vh;
-  background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
   font-size: var(--text-body);
+  font-weight: var(--weight-regular);
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
+  /* 안개: 위는 옅게, 아래는 짙게 */
+  background: linear-gradient(180deg, var(--color-fog-light) 0%, var(--color-bg) 45%, var(--color-fog-deep) 100%)
+    fixed;
 }
 
-/* 바탕 와플 점무늬 (은은하게) */
-body::before {
+/* 바탕에 떠다니는 흐릿한 돌 덩어리 셋 (장식) */
+body::before,
+body::after {
   content: "";
   position: fixed;
-  inset: 0;
   z-index: -1;
-  background-image: radial-gradient(var(--color-waffle) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
-  opacity: 0.18;
   pointer-events: none;
+  border-radius: 42% 58% 55% 45% / 48% 40% 60% 52%;
+  filter: blur(36px);
+  opacity: 0.55;
+  animation: drift 40s var(--ease) infinite alternate;
+}
+
+body::before {
+  width: 46vmax;
+  height: 38vmax;
+  top: -12vmax;
+  left: -14vmax;
+  background: radial-gradient(circle at 35% 35%, var(--color-mint), var(--color-heading) 75%);
+  opacity: 0.28;
+}
+
+body::after {
+  width: 40vmax;
+  height: 34vmax;
+  right: -16vmax;
+  bottom: -10vmax;
+  background: radial-gradient(circle at 60% 40%, var(--color-stone), var(--color-text-muted) 80%);
+  opacity: 0.35;
+  animation-delay: -20s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(4vmax, 3vmax, 0) rotate(12deg);
+  }
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* 세리프 강조 낱말 (제목 안에 섞어 씀) */
+.serif {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
 }
 
 /* 움직임 줄이기 */
