@@ -105,3 +105,10 @@
 .field[aria-invalid="true"] {
   border-color: var(--color-strawberry);
 }
+
+/* 보내는 중: 눌린 모양으로 멈춰 있기 */
+.button:disabled {
+  cursor: progress;
+  transform: var(--button-press);
+  box-shadow: var(--shadow-button-press);
+}

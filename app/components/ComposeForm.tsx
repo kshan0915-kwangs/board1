@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { MESSAGE_MAX, NAME_MAX } from "@/lib/limits";
 import { validatePost, type FieldErrors } from "@/lib/validate";
 import styles from "./ComposeForm.module.css";
@@ -14,19 +14,30 @@ export default function ComposeForm({ onSubmit }: Props) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [sending, setSending] = useState(false);
+  // 두 번 빨리 눌러도 한 번만 보내도록 즉시 바뀌는 잠금 (state 는 다음 화면 그릴 때 바뀜)
+  const sendingRef = useRef(false);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sendingRef.current) return;
     const found = validatePost(name, message);
     setErrors(found);
     if (found.name || found.message) {
       document.getElementById(found.name ? "name" : "message")?.focus();
       return;
     }
-    const ok = await onSubmit(name, message);
-    if (ok) {
-      setName("");
-      setMessage("");
+    sendingRef.current = true;
+    setSending(true);
+    try {
+      const ok = await onSubmit(name, message);
+      if (ok) {
+        setName("");
+        setMessage("");
+      }
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
     }
   }
 
@@ -83,8 +94,8 @@ export default function ComposeForm({ onSubmit }: Props) {
         <span className={styles.count}>
           {message.length} / {MESSAGE_MAX}
         </span>
-        <button type="submit" className={styles.button}>
-          남기기!
+        <button type="submit" className={styles.button} disabled={sending} aria-busy={sending}>
+          {sending ? "남기는 중…" : "남기기!"}
         </button>
       </div>
     </form>
