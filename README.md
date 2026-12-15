@@ -8,6 +8,11 @@
 
 ---
 
+## 되는 브라우저
+
+Next.js 16 이 공식으로 지원하는 범위: **Safari 16.4+ (iOS 16.4+), Chrome·Edge·Firefox 111+**.
+그보다 오래된 휴대폰(예: iOS 15)은 보장하지 않는다. 요청 시간 제한(10초)은 `AbortSignal.timeout` 이 없는 브라우저에서도 동작하도록 대신할 방법을 넣어 두었다.
+
 ## 1. Supabase 준비 (한 번만)
 
 1. Supabase 에서 새 프로젝트를 만든다.
