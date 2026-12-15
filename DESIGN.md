@@ -37,10 +37,10 @@
 | `--text-title` | `1.25rem` | 카드의 이름 |
 | `--text-body` | `1.0625rem` (17px) | 본문 |
 | `--text-small` | `0.875rem` (14px) | 시각, 글자 수, 라벨, 안내 문구 |
+| `--leading-body` | `1.6` | 본문 줄 간격 |
+| `--leading-hero` | `1.05` | 큰 제목 줄 간격 |
 
-- 줄 간격: 본문 `1.6`, 큰 제목 `1.05`
 - 굵기: 이름 `800`, 라벨·시각 `600~700`
-- 큰 제목에는 초콜릿색 그림자 `0 4px 0` 을 준다.
 
 ---
 
@@ -55,8 +55,8 @@
 | `--space-5` | `24px` |
 | `--space-6` | `32px` |
 | `--space-7` | `48px` |
+| `--content-width` | `640px` (본문 최대 폭) |
 
-- 본문 최대 폭: `640px`
 - 카드 사이: `--space-5`, 구역 사이: `--space-7`
 
 ---
@@ -68,9 +68,11 @@
 | `--radius-card` | `28px` | 카드, 쓰기 칸 |
 | `--radius-input` | `18px` | 입력칸 |
 | `--radius-pill` | `999px` | 버튼, 실패 알림, 태그 |
-| `--border` | `3px solid var(--color-line)` | 카드, 입력칸, 버튼, 스쿱 |
+| `--border-width` | `3px` | 테두리 두께 |
+| `--border` | `var(--border-width) solid var(--color-line)` | 카드, 입력칸, 버튼, 스쿱 |
 | `--shadow-pop` | `0 6px 0 var(--color-line)` | 카드, 쓰기 칸 |
 | `--shadow-pop-press` | `0 2px 0 var(--color-line)` | 눌린 상태 |
+| `--shadow-hero-text` | `0 4px 0 var(--color-text)` | 머리말 큰 제목 글씨 |
 | `--focus-ring` | `0 0 0 4px var(--color-soda)` | 입력칸 포커스 |
 
 ---

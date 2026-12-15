@@ -1,0 +1,53 @@
+/*
+ * 디자인 토큰 — DESIGN.md 와 같은 값.
+ * 화면 코드에서는 여기 있는 이름만 쓴다. 색·크기 숫자를 직접 쓰지 않는다.
+ */
+:root {
+  /* 1. 색 */
+  --color-bg: #fff6e9; /* 바닐라 */
+  --color-surface: #ffffff; /* 우유 */
+  --color-text: #3b2418; /* 초콜릿 */
+  --color-text-muted: #8a6a57; /* 밀크 초콜릿 */
+  --color-strawberry: #ff6b8b; /* 딸기 */
+  --color-mint: #7fd8be; /* 민트 */
+  --color-lemon: #ffd95a; /* 레몬 */
+  --color-soda: #8ec5ff; /* 소다 */
+  --color-waffle: #e9a85c; /* 와플 */
+  --color-line: #3b2418; /* 초콜릿 테두리 */
+
+  /* 2. 글꼴 (--font-black-han 은 layout.tsx 의 next/font 가 채운다) */
+  --font-display: var(--font-black-han), "Pretendard", sans-serif;
+  --font-body: "Pretendard", system-ui, sans-serif;
+  --text-hero: clamp(2.4rem, 7vw, 4rem);
+  --text-heading: 1.6rem;
+  --text-title: 1.25rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --leading-body: 1.6;
+  --leading-hero: 1.05;
+
+  /* 3. 간격 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --content-width: 640px;
+
+  /* 4. 모양 */
+  --radius-card: 28px;
+  --radius-input: 18px;
+  --radius-pill: 999px;
+  --border-width: 3px;
+  --border: var(--border-width) solid var(--color-line);
+  --shadow-pop: 0 6px 0 var(--color-line);
+  --shadow-pop-press: 0 2px 0 var(--color-line);
+  --shadow-hero-text: 0 4px 0 var(--color-text);
+  --focus-ring: 0 0 0 4px var(--color-soda);
+
+  /* 5. 움직임 */
+  --motion-fast: 0.1s;
+  --motion-base: 0.2s;
+}
