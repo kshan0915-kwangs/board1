@@ -4,10 +4,10 @@
 - 설명은 **한국어로 쉽게** 한다. 어려운 용어는 한 줄로 풀어 쓴다.
 
 ## 비밀 값(열쇠)
-- Supabase URL·anon key·service role key 같은 **열쇠 값은 어떤 파일에도 직접 적지 않는다.**
+- Supabase URL·publishable key·secret(service role) key 같은 **열쇠 값은 어떤 파일에도 직접 적지 않는다.**
   (CLAUDE.md, SPEC.md, 코드, 커밋 메시지, 대화 답변 모두 포함)
 - 값은 `.env.local` 에만 두고, 코드에서는 `process.env.NEXT_PUBLIC_SUPABASE_URL`,
-  `process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY` 처럼 **이름으로만** 부른다.
+  `process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 처럼 **이름으로만** 부른다.
 - 예시가 필요하면 `여기에_값_넣기` 같은 가짜 값을 쓴다.
 - service role key 는 이 프로젝트에서 쓰지 않는다.
 

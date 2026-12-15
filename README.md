@@ -15,7 +15,7 @@
    → `posts` 표, 글자 수 제한, 보안 규칙(누구나 읽기·쓰기만)이 한 번에 만들어진다.
 3. 대시보드 **Project Settings → API** 에서 두 값을 확인한다.
    - Project URL
-   - anon(public) 키 — 새 프로젝트라면 **Publishable key** 를 써도 된다
+   - Publishable key (예전 프로젝트라면 anon public 키도 같은 자리에 넣으면 된다)
    - ⚠️ `service_role` / Secret key 는 쓰지 않는다
 
 ## 2. 내 컴퓨터에서 실행
@@ -36,7 +36,7 @@ Vercel 프로젝트 → **Settings → Environment Variables** 에 아래 **이�
 | 이름 | 넣을 값 |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon(public) 키 또는 Publishable key |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase Publishable key (또는 예전 anon public 키) |
 
 - 환경: Production · Preview 둘 다 체크.
 - `NEXT_PUBLIC_` 값은 **빌드할 때** 화면 코드에 들어간다. 값을 넣거나 바꾼 뒤에는 **Redeploy** 를 한 번 해야 반영된다.

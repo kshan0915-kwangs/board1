@@ -25,7 +25,7 @@ Supabase 없이, 가짜 글 세 개로 첫 화면 모양을 완성한다.
 - Supabase 프로젝트 만들기
 - `posts` 표 만들기 (SPEC.md 2번: `id`, `name`, `message`, `created_at`, 길이 제한 포함)
 - RLS 켜고 읽기·쓰기만 허용
-- `.env.local` 에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` 넣기
+- `.env.local` 에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 넣기
 
 Claude 는 열쇠 값을 묻거나 적지 않는다. 사용자가 "준비 끝" 이라고 하면 묶음 2 를 시작한다.
 
