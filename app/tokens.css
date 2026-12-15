@@ -65,6 +65,7 @@
   /* 5. 움직임 */
   --motion-fast: 0.15s;
   --motion-base: 0.4s;
+  --motion-pop: 0.5s;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --lift: translateY(-2px);
 }

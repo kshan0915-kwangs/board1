@@ -75,6 +75,7 @@
 |---|---|---|
 | `--motion-fast` | `0.15s` | 버튼 |
 | `--motion-base` | `0.4s` | 카드 |
+| `--motion-pop` | `0.5s` | 로고 위 호박이 튀어나오는 움직임 |
 | `--ease` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | 모든 움직임 |
 | `--lift` | `translateY(-2px)` | 마우스를 올린 카드·버튼 |
 
