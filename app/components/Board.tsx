@@ -9,6 +9,7 @@ import PostList from "./PostList";
 // 쓰기 칸 + 목록. 목록 상태를 여기서 들고 있는다.
 export default function Board() {
   const [posts, setPosts] = useState<Post[]>([]);
+  const [loading, setLoading] = useState(true); // 처음 한 번만 "불러오는 중"
   // 이 숫자를 올리면 목록을 다시 불러온다.
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -21,6 +22,9 @@ export default function Board() {
       .catch((err) => {
         console.error("목록 불러오기 실패", err);
         if (!ignore) setPosts([]);
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
       });
     return () => {
       ignore = true;
@@ -41,7 +45,7 @@ export default function Board() {
   return (
     <>
       <ComposeForm onSubmit={handleSubmit} />
-      <PostList posts={posts} />
+      <PostList posts={posts} loading={loading} />
     </>
   );
 }
