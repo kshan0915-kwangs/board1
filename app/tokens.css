@@ -46,8 +46,17 @@
   --shadow-pop-press: 0 2px 0 var(--color-line);
   --shadow-hero-text: 0 4px 0 var(--color-text);
   --focus-ring: 0 0 0 4px var(--color-soda);
+  --shadow-button: 0 6px 0 var(--color-strawberry);
+  --shadow-button-press: 0 2px 0 var(--color-strawberry);
+  --scoop-size: 44px;
 
   /* 5. 움직임 */
   --motion-fast: 0.1s;
   --motion-base: 0.2s;
+  --button-hover: translateY(-2px) rotate(-2deg);
+  --button-press: translateY(4px);
+  --card-tilt-1: rotate(-1deg);
+  --card-tilt-2: rotate(0.8deg);
+  --card-tilt-3: rotate(-0.5deg);
+  --card-hover: rotate(0) translateY(-3px);
 }

@@ -74,6 +74,9 @@
 | `--shadow-pop-press` | `0 2px 0 var(--color-line)` | 눌린 상태 |
 | `--shadow-hero-text` | `0 4px 0 var(--color-text)` | 머리말 큰 제목 글씨 |
 | `--focus-ring` | `0 0 0 4px var(--color-soda)` | 입력칸 포커스 |
+| `--shadow-button` | `0 6px 0 var(--color-strawberry)` | 버튼 |
+| `--shadow-button-press` | `0 2px 0 var(--color-strawberry)` | 눌린 버튼 |
+| `--scoop-size` | `44px` | 카드의 스쿱 동그라미 |
 
 ---
 
@@ -83,9 +86,11 @@
 |---|---|---|
 | `--motion-fast` | `0.1s` | 버튼 누름 |
 | `--motion-base` | `0.2s` | 카드 들어올림 |
+| `--button-hover` | `translateY(-2px) rotate(-2deg)` | 버튼에 마우스를 올렸을 때 |
+| `--button-press` | `translateY(4px)` | 버튼을 눌렀을 때 (그림자는 `--shadow-button-press`) |
+| `--card-tilt-1` / `-2` / `-3` | `rotate(-1deg)` / `rotate(0.8deg)` / `rotate(-0.5deg)` | 카드 평소 기울기 (차례로 돌아가며) |
+| `--card-hover` | `rotate(0) translateY(-3px)` | 카드에 마우스를 올렸을 때 |
 
-- 카드: 평소에는 `-1deg`, `0.8deg`, `-0.5deg` 로 살짝 기울어 있다가, 마우스를 올리면 곧게 서며 `3px` 떠오른다.
-- 버튼: 마우스를 올리면 `2px` 떠오르고 `-2deg` 기운다. 누르면 `4px` 내려가고 그림자가 줄어든다.
 - 사용자가 "움직임 줄이기" 를 켜 두면 움직임을 모두 끈다.
 
 ---
