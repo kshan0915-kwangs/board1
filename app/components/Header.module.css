@@ -16,6 +16,7 @@
 
 .welcome {
   margin: var(--space-3) 0 0;
+  color: var(--color-text); /* 딸기 위 흰 글씨는 대비 2.7:1 이라 초콜릿으로 */
   font-size: var(--text-title);
   font-weight: 600;
 }
