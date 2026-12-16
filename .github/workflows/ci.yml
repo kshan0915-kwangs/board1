@@ -1,0 +1,30 @@
+# GitHub 에 올릴 때마다 빌드와 테스트를 저절로 돌린다.
+# 열쇠(Supabase 값)는 필요 없다: 빌드는 열쇠 없이도 되고, 테스트는 Supabase 에 접속하지 않는다.
+name: 빌드와 테스트
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 내려받기
+        uses: actions/checkout@v5
+
+      - name: Node 준비
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 재료 설치
+        run: npm ci
+
+      - name: 빌드
+        run: npm run build
+
+      - name: 테스트
+        run: npm test
