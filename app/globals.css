@@ -20,7 +20,12 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   /* 안개: 위는 옅게, 아래는 짙게 */
-  background: linear-gradient(180deg, var(--color-fog-light) 0%, var(--color-bg) 45%, var(--color-fog-deep) 100%)
+  background: linear-gradient(
+      180deg,
+      var(--color-fog-light) 0%,
+      var(--color-bg) 45%,
+      var(--color-fog-deep) 100%
+    )
     fixed;
 }
 

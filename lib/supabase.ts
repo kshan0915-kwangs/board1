@@ -6,6 +6,4 @@ const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 // 값이 없으면 null. 화면은 이것을 "불러오기 실패" 로 다룬다.
 export const supabase: SupabaseClient | null =
-  url && publishableKey
-    ? createClient(url, publishableKey, { auth: { persistSession: false } })
-    : null;
+  url && publishableKey ? createClient(url, publishableKey, { auth: { persistSession: false } }) : null;
