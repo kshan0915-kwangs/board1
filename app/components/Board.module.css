@@ -1,0 +1,31 @@
+/*
+ * 휴대폰: 가장 최근 한마디 → (접힌) 쓰기 칸 → 목록, 한 줄로.
+ * PC(--wide 960px 부터): 맨 위 가장 최근 한마디, 아래 왼쪽 쓰기 칸 + 오른쪽 목록.
+ */
+.layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.top,
+.aside,
+.list {
+  min-width: 0;
+}
+
+/* 가장 최근 한마디가 없을 때(불러오는 중·빈 목록)도 쓰기 칸이 로고에 붙지 않게 */
+.aside:first-child {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: var(--aside-width) minmax(0, 1fr);
+    column-gap: var(--space-7);
+    row-gap: var(--space-5);
+  }
+
+  .top {
+    grid-column: 1 / -1;
+  }
+}

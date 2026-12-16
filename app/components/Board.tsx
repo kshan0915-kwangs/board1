@@ -6,8 +6,10 @@ import { createPost, fetchPosts, findSavedPost, LIST_LIMIT, SaveError } from "@/
 import { sortPosts, type SortKey } from "@/lib/sort";
 import type { Comment, Post } from "@/lib/types";
 import ComposeForm from "./ComposeForm";
+import Latest from "./Latest";
 import PostList from "./PostList";
 import Toast from "./Toast";
+import styles from "./Board.module.css";
 
 const FAIL_MESSAGE = "앗, 잠시 후 다시 시도해 주세요 🙏";
 const UNSURE_MESSAGE = "앗, 연결이 불안해요. 다시 눌러 주시면 겹치지 않게 남길게요 🙏";
@@ -28,6 +30,8 @@ export default function Board() {
   const [loadFailed, setLoadFailed] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("latest"); // 새로고침하면 최신순
   const shownPosts = useMemo(() => sortPosts(posts, sortKey), [posts, sortKey]);
+  // 맨 위에 크게 보일 가장 새 글 (정렬 버튼과 상관없이)
+  const latest = useMemo(() => sortPosts(posts, "latest")[0] ?? null, [posts]);
   const [comments, setComments] = useState<Comment[]>([]);
   const [commentsFailed, setCommentsFailed] = useState(false);
   // 한마디 id → 그 한마디의 댓글들 (오래된 것부터)
@@ -167,21 +171,30 @@ export default function Board() {
   }
 
   return (
-    <>
-      <ComposeForm onSubmit={handleSubmit} />
-      <PostList
-        posts={shownPosts}
-        loading={loading}
-        failed={loadFailed}
-        sortKey={sortKey}
-        onSortChange={setSortKey}
-        commentsByPost={commentsByPost}
-        commentsFailed={commentsFailed}
-        onAdd={handleAddComment}
-        onEdit={handleEditComment}
-        onDelete={handleDeleteComment}
-      />
+    <div className={styles.layout}>
+      {latest && (
+        <div className={styles.top}>
+          <Latest post={latest} />
+        </div>
+      )}
+      <div className={styles.aside}>
+        <ComposeForm onSubmit={handleSubmit} />
+      </div>
+      <div className={styles.list}>
+        <PostList
+          posts={shownPosts}
+          loading={loading}
+          failed={loadFailed}
+          sortKey={sortKey}
+          onSortChange={setSortKey}
+          commentsByPost={commentsByPost}
+          commentsFailed={commentsFailed}
+          onAdd={handleAddComment}
+          onEdit={handleEditComment}
+          onDelete={handleDeleteComment}
+        />
+      </div>
       <Toast message={notice} />
-    </>
+    </div>
   );
 }

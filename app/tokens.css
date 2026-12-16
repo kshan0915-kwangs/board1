@@ -8,7 +8,6 @@
   --color-bg: #d8d4cd;
   --color-fog-deep: #c9c3bb;
   --color-surface: rgba(245, 245, 243, 0.72);
-  --color-surface-solid: #f5f5f3;
   --color-field: #ffffff;
   --color-text: #172806;
   --color-heading: #3e634f;
@@ -17,7 +16,6 @@
   --color-mint: #b3efb2;
   --color-stone: #cfc9c0;
   --color-line: rgba(23, 40, 6, 0.14);
-  --color-line-strong: #172806;
   --color-error-bg: #ffe1d2;
   --color-error-ink: #7a2e0e;
   --color-on-dark: #ffffff;
@@ -26,16 +24,19 @@
   /* 2. 글꼴 (--font-noto-serif 는 layout.tsx 의 next/font 가 채운다) */
   --font-sans: "Pretendard", system-ui, sans-serif;
   --font-serif: var(--font-noto-serif), "Noto Serif KR", serif;
-  --text-hero: clamp(2.5rem, 7vw, 4.25rem);
-  --text-heading: 1.75rem;
+  /* 사람이 남긴 말은 세리프: 맨 위 "가장 최근 한마디" 와 목록의 한마디 */
+  --text-quote: clamp(1.5rem, 3.4vw, 2.25rem);
+  --text-entry: 1.0625rem;
+  --text-heading: 1.75rem; /* 로고 */
+  --text-section: 1.125rem; /* 구역 제목 (쓰기 칸·목록) */
   --text-title: 1.0625rem;
   --text-body: 1rem;
   --text-small: 0.875rem;
   --text-label: 0.75rem;
   --tracking-hero: -0.03em;
-  --tracking-label: 0.06em;
   --leading-body: 1.6;
-  --leading-hero: 1.08;
+  --leading-quote: 1.45;
+  --leading-serif: 1.75; /* 세리프 본문은 고딕보다 줄 간격을 넉넉히 */
   --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
@@ -49,7 +50,10 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 72px;
-  --content-width: 680px;
+  --layout-width: 1080px; /* PC: 왼쪽 쓰기 칸 + 오른쪽 목록 전체 폭 */
+  --aside-width: 340px; /* PC: 왼쪽 쓰기 칸 폭 */
+  --quote-width: 30em; /* 맨 위 큰 한마디 한 줄 길이 */
+  --wide: 960px; /* 이 폭부터 두 칸 (CSS media 안에서는 변수를 못 써서 숫자도 같이 적음) */
 
   /* 4. 모양 */
   --radius-card: 20px;
@@ -57,7 +61,6 @@
   --radius-button: 8px;
   --radius-pill: 999px;
   --border: 1px solid var(--color-line);
-  --border-strong: 1px solid var(--color-line-strong);
   --shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 24px 48px -28px rgba(23, 40, 6, 0.35);
   --glass: blur(16px) saturate(120%);
   --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-heading);
@@ -65,8 +68,7 @@
 
   /* 5. 움직임 */
   --motion-fast: 0.15s;
-  --motion-base: 0.4s;
   --motion-pop: 0.5s;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --lift: translateY(-2px);
+  --lift: translateY(-1px);
 }

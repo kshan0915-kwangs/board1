@@ -8,58 +8,60 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
+/* 구역 제목: 쓰기 칸 제목과 같은 크기·굵기 */
 .heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
   margin: 0;
-  font-size: var(--text-heading);
-  font-weight: var(--weight-light);
-  letter-spacing: var(--tracking-hero);
-  color: var(--color-heading);
+  font-size: var(--text-section);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
 }
 
+.count {
+  font-size: var(--text-small);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 방명록 한 장: 유리 판 하나에 한마디가 한 줄씩 (카드를 따로따로 쌓지 않는다) */
 .posts {
-  display: grid;
-  gap: var(--space-3);
   margin: 0;
-  padding: 0;
+  padding: 0 var(--space-5);
   list-style: none;
-}
-
-/* 유리 카드 */
-.card {
-  position: relative;
   background: var(--color-surface);
   -webkit-backdrop-filter: var(--glass);
   backdrop-filter: var(--glass);
   border: var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-soft);
-  padding: var(--space-5);
-  padding-left: calc(var(--space-5) + var(--scoop-size) + var(--space-4));
-  transition: transform var(--motion-base) var(--ease);
 }
 
-/* 새싹 → 돌 → 형광 초록 차례로 */
-.card:nth-child(3n + 1) {
+.entry {
+  position: relative;
+  padding: var(--space-5) 0 var(--space-5) calc(var(--scoop-size) + var(--space-4));
+}
+
+.entry + .entry {
+  border-top: var(--border);
+}
+
+/* 이름 첫 글자 원: 새싹 · 돌 차례로 */
+.entry:nth-child(2n + 1) {
   --scoop: var(--color-mint);
 }
-.card:nth-child(3n + 2) {
+.entry:nth-child(2n) {
   --scoop: var(--color-stone);
-}
-.card:nth-child(3n + 3) {
-  --scoop: var(--color-accent);
-}
-
-/* 댓글을 쓰는 중(카드 안에 포커스)에는 카드가 들썩이지 않게 */
-.card:hover:not(:focus-within) {
-  transform: var(--lift);
 }
 
 .scoop {
   position: absolute;
-  left: var(--space-5);
+  left: 0;
   top: var(--space-5);
   display: grid;
   place-items: center;
@@ -81,19 +83,23 @@
 }
 
 .name {
-  font-size: var(--text-title);
+  font-size: var(--text-body);
   font-weight: var(--weight-medium);
 }
 
 .time {
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-label);
+  font-size: var(--text-small);
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
+/* 사람이 남긴 말은 세리프, 줄 간격 넉넉히 */
 .message {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-1) 0 0;
+  max-width: 34em;
+  font-family: var(--font-serif);
+  font-size: var(--text-entry);
+  line-height: var(--leading-serif);
   white-space: pre-wrap;
   word-break: keep-all;
   overflow-wrap: anywhere;
