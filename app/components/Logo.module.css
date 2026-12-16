@@ -1,0 +1,71 @@
+/* 글자 로고 — 버튼이지만 글자처럼 보이게 */
+.logo {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-hero);
+  color: var(--color-text);
+  line-height: 1;
+  border-radius: var(--radius-button);
+}
+
+.logo:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* 이스터 에그: 마우스를 올리거나 누르면 호박이 튀어나와 통통 튄다 */
+.pumpkin {
+  position: absolute;
+  top: -0.5em;
+  right: -1.35em;
+  font-size: 1.5em;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+  transition:
+    opacity var(--motion-fast) var(--ease),
+    transform var(--motion-pop) var(--ease);
+  pointer-events: none;
+}
+
+/* 좁은 휴대폰: 로고 옆 빈자리가 좁아서, 조금 작게 해서 마지막 글자 위에 올린다 (오른쪽 메뉴와 안 겹침) */
+@media (max-width: 480px) {
+  .pumpkin {
+    top: -0.7em;
+    right: -0.2em;
+    font-size: 1.1em;
+  }
+}
+
+.logo:hover .pumpkin,
+.open .pumpkin {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  animation: bob 1.2s ease-in-out var(--motion-pop) infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pumpkin,
+  .logo:hover .pumpkin,
+  .open .pumpkin {
+    transition: none;
+    animation: none;
+  }
+}

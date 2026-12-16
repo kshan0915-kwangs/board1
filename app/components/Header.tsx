@@ -1,15 +1,11 @@
 import styles from "./Header.module.css";
+import Logo from "./Logo";
 
 export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.topbar}>
-        <span className={styles.logo}>
-          우리집 한마디
-          <span className={styles.pumpkin} aria-hidden="true">
-            🎃
-          </span>
-        </span>
+        <Logo />
         <nav className={styles.navBox} aria-label="바로 가기">
           <a className={styles.navLink} href="#posts">
             목록

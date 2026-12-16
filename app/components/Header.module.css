@@ -13,55 +13,7 @@
   gap: var(--space-4);
 }
 
-.logo {
-  font-family: var(--font-serif);
-  font-size: var(--text-heading);
-  font-weight: var(--weight-light);
-  letter-spacing: var(--tracking-hero);
-  color: var(--color-text);
-  line-height: 1;
-  position: relative;
-  display: inline-block;
-}
-
-/* 이스터 에그: 로고에 마우스를 올리면 호박이 튀어나와 통통 튄다 */
-.pumpkin {
-  position: absolute;
-  top: -0.7em;
-  right: -1.1em;
-  font-size: 0.9em;
-  line-height: 1;
-  opacity: 0;
-  transform: scale(0.4) rotate(-20deg);
-  transition:
-    opacity var(--motion-fast) var(--ease),
-    transform var(--motion-pop) var(--ease);
-  pointer-events: none;
-}
-
-.logo:hover .pumpkin {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-  animation: bob 1.2s ease-in-out var(--motion-pop) infinite;
-}
-
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-4px) rotate(6deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pumpkin,
-  .logo:hover .pumpkin {
-    transition: none;
-    animation: none;
-  }
-}
+/* 글자 로고와 호박 이스터 에그는 Logo.module.css */
 
 .navBox {
   display: flex;
