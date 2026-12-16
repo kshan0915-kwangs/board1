@@ -30,8 +30,7 @@ export default function PostList({
     <section id="posts" className={styles.section} aria-labelledby="list-title" aria-busy={loading}>
       <div className={styles.headerRow}>
         <h2 id="list-title" className={styles.heading}>
-          모든 한마디
-          {!loading && posts.length > 0 && <span className={styles.count}>{posts.length}개</span>}
+          최근 <span className="serif">한마디</span>
         </h2>
         {!loading && posts.length > 0 && <SortToggle value={sortKey} onChange={onSortChange} />}
       </div>
@@ -43,12 +42,12 @@ export default function PostList({
           <span className={styles.emptyIcon} aria-hidden="true">
             ◌
           </span>
-          아직 한마디가 없어요. 첫 마디를 남겨 주세요!
+          <span className="serif">아직 한마디가 없어요.</span> 첫 마디를 남겨 주세요!
         </div>
       ) : (
         <ul className={styles.posts}>
           {posts.map((post) => (
-            <li key={post.id} className={styles.entry}>
+            <li key={post.id} className={styles.card}>
               <span className={styles.scoop} aria-hidden="true">
                 {firstChar(post.name)}
               </span>

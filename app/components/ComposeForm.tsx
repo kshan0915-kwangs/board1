@@ -15,8 +15,6 @@ export default function ComposeForm({ onSubmit }: Props) {
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [sending, setSending] = useState(false);
-  // 휴대폰에서만 쓰는 접기·펼치기 (PC 에서는 늘 펼쳐 있고 이 버튼이 안 보인다)
-  const [open, setOpen] = useState(false);
   // 두 번 빨리 눌러도 한 번만 보내도록 즉시 바뀌는 잠금 (state 는 다음 화면 그릴 때 바뀜)
   const sendingRef = useRef(false);
 
@@ -47,83 +45,66 @@ export default function ComposeForm({ onSubmit }: Props) {
     <form
       id="compose"
       className={styles.compose}
-      data-open={open || undefined}
       aria-label="한마디 남기기"
       onSubmit={handleSubmit}
       noValidate
     >
-      <button
-        type="button"
-        className={styles.toggle}
-        aria-expanded={open}
-        aria-controls="compose-body"
-        onClick={() => {
-          setOpen(!open);
-          // 펼치면 바로 이름 칸에 쓸 수 있게
-          if (!open) requestAnimationFrame(() => document.getElementById("name")?.focus());
+      <h2 className={styles.heading}>
+        <span className="serif">한마디</span> 남기기
+      </h2>
+
+      <label className={styles.label} htmlFor="name">
+        이름
+      </label>
+      <input
+        id="name"
+        className={styles.field}
+        value={name}
+        onChange={(e) => {
+          setName(e.target.value);
+          if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
         }}
-      >
-        한마디 남기기
-        <span className={styles.toggleMark} aria-hidden="true">
-          {open ? "−" : "+"}
+        placeholder="예) 엄마, 민준, 옆집 이모"
+        maxLength={NAME_MAX}
+        autoComplete="off"
+        aria-invalid={!!errors.name}
+        aria-describedby={errors.name ? "name-hint" : undefined}
+      />
+      {errors.name && (
+        <p id="name-hint" className={styles.hint}>
+          {errors.name}
+        </p>
+      )}
+
+      <label className={styles.label} htmlFor="message">
+        한마디
+      </label>
+      <textarea
+        id="message"
+        className={`${styles.field} ${styles.textarea}`}
+        value={message}
+        onChange={(e) => {
+          setMessage(e.target.value);
+          if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+        }}
+        placeholder="오늘 하고 싶은 말을 적어 주세요"
+        maxLength={MESSAGE_MAX}
+        aria-invalid={!!errors.message}
+        aria-describedby={errors.message ? "message-hint" : undefined}
+      />
+      {errors.message && (
+        <p id="message-hint" className={styles.hint}>
+          {errors.message}
+        </p>
+      )}
+
+      <div className={styles.row}>
+        <span className={styles.count}>
+          {message.length} / {MESSAGE_MAX}
         </span>
-      </button>
-      <h2 className={styles.heading}>한마디 남기기</h2>
-
-      <div id="compose-body" className={styles.body}>
-        <label className={styles.label} htmlFor="name">
-          이름
-        </label>
-        <input
-          id="name"
-          className={styles.field}
-          value={name}
-          onChange={(e) => {
-            setName(e.target.value);
-            if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
-          }}
-          placeholder="예) 엄마, 민준, 옆집 이모"
-          maxLength={NAME_MAX}
-          autoComplete="off"
-          aria-invalid={!!errors.name}
-          aria-describedby={errors.name ? "name-hint" : undefined}
-        />
-        {errors.name && (
-          <p id="name-hint" className={styles.hint}>
-            {errors.name}
-          </p>
-        )}
-
-        <label className={styles.label} htmlFor="message">
-          한마디
-        </label>
-        <textarea
-          id="message"
-          className={`${styles.field} ${styles.textarea}`}
-          value={message}
-          onChange={(e) => {
-            setMessage(e.target.value);
-            if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
-          }}
-          placeholder="오늘 하고 싶은 말을 적어 주세요"
-          maxLength={MESSAGE_MAX}
-          aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? "message-hint" : undefined}
-        />
-        {errors.message && (
-          <p id="message-hint" className={styles.hint}>
-            {errors.message}
-          </p>
-        )}
-
-        <div className={styles.row}>
-          <span className={styles.count}>
-            {message.length} / {MESSAGE_MAX}
-          </span>
-          <button type="submit" className={styles.button} disabled={sending} aria-busy={sending}>
-            {sending ? "남기는 중…" : "남기기"}
-          </button>
-        </div>
+        <button type="submit" className={styles.button} disabled={sending} aria-busy={sending}>
+          {sending ? "남기는 중…" : "남기기 →"}
+        </button>
       </div>
     </form>
   );

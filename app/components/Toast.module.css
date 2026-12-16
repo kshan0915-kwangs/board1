@@ -14,7 +14,7 @@
   align-items: center;
   gap: var(--space-3);
   margin: 0;
-  max-width: var(--quote-width);
+  max-width: var(--content-width);
   padding: var(--space-3) var(--space-5);
   background: var(--color-text);
   color: var(--color-on-dark);

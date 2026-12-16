@@ -1,21 +1,22 @@
-/* 두 칸 묶음. 고른 칸은 숲 먹색 바탕에 흰 글씨 (형광 초록은 주 버튼에만) */
+/* 돌가루 상자 안 두 칸, 고른 칸은 형광 초록 */
 .group {
   display: inline-flex;
   gap: var(--space-1);
   padding: var(--space-1);
-  background: var(--color-surface);
-  border: var(--border);
+  background: var(--color-surface-solid);
   border-radius: var(--radius-control);
 }
 
 .option {
   font-family: var(--font-sans);
-  font-size: var(--text-small);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--color-text);
   background: transparent;
   border: 0;
   border-radius: var(--radius-button);
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
   cursor: pointer;
   transition: background var(--motion-fast) var(--ease);
 }
@@ -25,8 +26,7 @@
 }
 
 .option[aria-pressed="true"] {
-  background: var(--color-text);
-  color: var(--color-on-dark);
+  background: var(--color-accent);
   cursor: default;
 }
 

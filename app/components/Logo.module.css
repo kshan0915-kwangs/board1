@@ -35,6 +35,15 @@
   pointer-events: none;
 }
 
+/* 좁은 휴대폰: 로고 옆 빈자리가 좁아서, 조금 작게 해서 마지막 글자 위에 올린다 (오른쪽 메뉴와 안 겹침) */
+@media (max-width: 480px) {
+  .pumpkin {
+    top: -0.7em;
+    right: -0.2em;
+    font-size: 1.1em;
+  }
+}
+
 .logo:hover .pumpkin,
 .open .pumpkin {
   opacity: 1;
