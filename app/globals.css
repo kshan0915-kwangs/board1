@@ -29,45 +29,18 @@ body {
     fixed;
 }
 
-/* 바탕에 떠다니는 흐릿한 돌 덩어리 셋 (장식) */
-body::before,
-body::after {
+/*
+ * 바탕 그림: 안개 낀 아침의 전원주택 (public/country-house.svg, 직접 그린 그림).
+ * body 배경의 fixed 는 아이폰 사파리에서 그림이 지나치게 커지므로, 화면에 고정된 층(::before)에 깐다.
+ * 74% bottom: 좁은 휴대폰에서도 오른쪽의 집이 화면 안에 남도록.
+ */
+body::before {
   content: "";
   position: fixed;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  border-radius: 42% 58% 55% 45% / 48% 40% 60% 52%;
-  filter: blur(36px);
-  opacity: 0.55;
-  animation: drift 40s var(--ease) infinite alternate;
-}
-
-body::before {
-  width: 46vmax;
-  height: 38vmax;
-  top: -12vmax;
-  left: -14vmax;
-  background: radial-gradient(circle at 35% 35%, var(--color-mint), var(--color-heading) 75%);
-  opacity: 0.28;
-}
-
-body::after {
-  width: 40vmax;
-  height: 34vmax;
-  right: -16vmax;
-  bottom: -10vmax;
-  background: radial-gradient(circle at 60% 40%, var(--color-stone), var(--color-text-muted) 80%);
-  opacity: 0.35;
-  animation-delay: -20s;
-}
-
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate3d(4vmax, 3vmax, 0) rotate(12deg);
-  }
+  background: url("/country-house.svg") 74% bottom / cover no-repeat;
 }
 
 ::selection {
