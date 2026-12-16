@@ -5,7 +5,6 @@ import Clock from "./Clock";
 export default function Header() {
   return (
     <header className={styles.header}>
-      <Clock />
       <div className={styles.topbar}>
         <Logo />
         <nav className={styles.navBox} aria-label="바로 가기">
@@ -17,6 +16,7 @@ export default function Header() {
           </a>
         </nav>
       </div>
+      <Clock />
 
       <div className={styles.hero}>
         <p className={styles.eyebrow}>가족 · 방문자 게시판</p>

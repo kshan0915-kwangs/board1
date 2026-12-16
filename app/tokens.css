@@ -21,6 +21,7 @@
   --color-error-bg: #ffe1d2;
   --color-error-ink: #7a2e0e;
   --color-on-dark: #ffffff;
+  --color-clock: #9a3412;
 
   /* 2. 글꼴 (--font-noto-serif 는 layout.tsx 의 next/font 가 채운다) */
   --font-sans: "Pretendard", system-ui, sans-serif;
