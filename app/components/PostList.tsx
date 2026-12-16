@@ -1,19 +1,31 @@
 import { firstChar, formatTime } from "@/lib/format";
 import type { SortKey } from "@/lib/sort";
-import type { Post } from "@/lib/types";
+import type { Comment, Post } from "@/lib/types";
+import Comments, { type CommentHandlers } from "./Comments";
 import SortToggle from "./SortToggle";
 import styles from "./PostList.module.css";
 
-type Props = {
+type Props = CommentHandlers & {
   posts: Post[];
   loading: boolean;
   // 불러오기에 실패했으면 "글이 없다" 고 말하지 않는다 (실패 알림은 Toast 가 띄움)
   failed: boolean;
   sortKey: SortKey;
   onSortChange: (key: SortKey) => void;
+  commentsByPost: Map<string, Comment[]>;
+  commentsFailed: boolean;
 };
 
-export default function PostList({ posts, loading, failed, sortKey, onSortChange }: Props) {
+export default function PostList({
+  posts,
+  loading,
+  failed,
+  sortKey,
+  onSortChange,
+  commentsByPost,
+  commentsFailed,
+  ...handlers
+}: Props) {
   return (
     <section id="posts" className={styles.section} aria-labelledby="list-title" aria-busy={loading}>
       <div className={styles.headerRow}>
@@ -46,6 +58,12 @@ export default function PostList({ posts, loading, failed, sortKey, onSortChange
                 </time>
               </div>
               <p className={styles.message}>{post.message}</p>
+              <Comments
+                postId={post.id}
+                comments={commentsByPost.get(post.id) ?? []}
+                failed={commentsFailed}
+                {...handlers}
+              />
             </li>
           ))}
         </ul>

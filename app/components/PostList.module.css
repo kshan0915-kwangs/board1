@@ -52,7 +52,8 @@
   --scoop: var(--color-accent);
 }
 
-.card:hover {
+/* 댓글을 쓰는 중(카드 안에 포커스)에는 카드가 들썩이지 않게 */
+.card:hover:not(:focus-within) {
   transform: var(--lift);
 }
 

@@ -9,14 +9,14 @@ const COLUMNS = "id, name, message, created_at";
 // 요청마다 이 시간 안에 대답이 없으면 멈추고 실패로 본다 (버튼이 계속 잠기지 않게).
 export const REQUEST_TIMEOUT_MS = 10_000;
 // AbortSignal.timeout 이 없는 오래된 브라우저(예: iOS 15 Safari)에서는 AbortController 로 대신한다.
-function timeout(): AbortSignal {
+export function timeout(): AbortSignal {
   if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(REQUEST_TIMEOUT_MS);
   const controller = new AbortController();
   setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   return controller.signal;
 }
 
-function client() {
+export function client() {
   if (!supabase) throw new Error("Supabase 환경 변수가 없습니다");
   return supabase;
 }
